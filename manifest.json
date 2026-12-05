@@ -1,0 +1,11 @@
+{
+  "display_name": "墨卷 · 小说阅读器",
+  "loading_order": 100,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "Local",
+  "version": "1.0.5",
+  "homePage": "https://github.com/local/folio-reader"
+}

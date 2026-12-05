@@ -1,0 +1,1203 @@
+:root {
+    --sf-sat: env(safe-area-inset-top, 0px);
+    --sf-sab: env(safe-area-inset-bottom, 0px);
+    --sf-paper: #d4dae0;
+    --sf-ink: #2d3540;
+    --sf-ui-bg: #d4dae0;
+    --sf-ui-fg: #2d3540;
+    --sf-ui-muted: rgba(45, 53, 64, 0.62);
+    --sf-ui-card: rgba(45, 53, 64, 0.05);
+    --sf-accent: #4a5d70;
+    --sf-accent-fg: #ffffff;
+    --sf-accent-soft: rgba(74, 93, 112, 0.14);
+    --sf-border: rgba(74, 93, 112, 0.24);
+    --sf-border-strong: rgba(74, 93, 112, 0.38);
+}
+
+html.sf-lock,
+body.sf-reading {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    transform: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+}
+body.sf-reading.sf-kb-open {
+    --sf-sab: 0px !important;
+}
+
+/* ---- 扩展面板入口 ---- */
+#sf-ext-container {
+    width: 100%;
+    margin: 6px 0;
+}
+#sf-ext-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    padding: 8px 12px !important;
+}
+#sf-ext-btn svg,
+#sf-wand-entry svg {
+    width: 16px;
+    height: 16px;
+    fill: none !important;
+    stroke: currentColor !important;
+    flex-shrink: 0;
+}
+
+/* ---- 阅读主容器 ---- */
+html.sf-lock body.sf-reading #sheld {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    max-width: none !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: var(--sf-paper, #d4dae0) var(--sf-bg-img, none) center / cover no-repeat !important;
+    transform: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    filter: none !important;
+    contain: none !important;
+    perspective: none !important;
+    clip-path: none !important;
+    overflow: hidden !important;
+    z-index: 40 !important;
+    display: block !important;
+    box-sizing: border-box !important;
+}
+
+body.sf-reading :is(#chat, .sf-chat-clone) {
+    position: absolute !important;
+    inset: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) auto !important;
+    row-gap: 8px !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    background: var(--sf-paper, #d4dae0) var(--sf-bg-img, none) center / cover no-repeat !important;
+    padding-top: calc(var(--sf-top-space, 16px) + var(--sf-sat, 0px)) !important;
+    padding-right: calc(var(--sf-side-space, 24px) + env(safe-area-inset-right, 0px)) !important;
+    padding-bottom: calc(var(--sf-bottom-space, 18px) + var(--sf-sab, 0px)) !important;
+    padding-left: calc(var(--sf-side-space, 24px) + env(safe-area-inset-left, 0px)) !important;
+    touch-action: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+}
+
+body.sf-reading #chat > :not(.sf-active):not(.sf-preload):not(#sf-header):not(#sf-footer) {
+    display: none !important;
+}
+
+/* ---- 页眉与页脚（继承正文及酒馆全局字体） ---- */
+#sf-header,
+#sf-footer {
+    display: none;
+}
+body.sf-reading #chat > #sf-header,
+body.sf-reading .sf-chat-clone > .sf-header-clone {
+    grid-row: 1 !important;
+    grid-column: 1 !important;
+    position: static !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: min(100%, 760px) !important;
+    min-height: 34px !important;
+    margin: 0 auto !important;
+    pointer-events: none !important;
+    z-index: 5 !important;
+}
+body.sf-reading :is(#sf-heading, .sf-heading-clone) {
+    flex: 1 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    font-size: 13.5px !important;
+    letter-spacing: 0.03em !important;
+    color: var(--sf-ink, #2d3540) !important;
+    opacity: 0.62 !important;
+    pointer-events: none !important;
+}
+body.sf-reading :is(#sf-info-btn, .sf-info-btn-clone) {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--sf-accent, #4a5d70) !important;
+    opacity: 0.88 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+:is(#sf-info-btn, .sf-info-btn-clone) svg {
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+body.sf-reading #chat > #sf-footer,
+body.sf-reading .sf-chat-clone > .sf-footer-clone {
+    grid-row: 3 !important;
+    grid-column: 1 !important;
+    position: static !important;
+    align-self: end !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: min(100%, 760px) !important;
+    height: 22px !important;
+    margin: 0 auto !important;
+    padding: 0 2px !important;
+    font-size: 11.5px !important;
+    letter-spacing: 0.04em !important;
+    color: var(--sf-ink, #2d3540) !important;
+    opacity: 0.52 !important;
+    font-variant-numeric: tabular-nums !important;
+    pointer-events: none !important;
+}
+
+/* ---- 正文楼层原地分栏 + 邻章预渲染 ---- */
+body.sf-reading :is(#chat, .sf-chat-clone) > .mes:is(.sf-active, .sf-preload) {
+    grid-row: 2 !important;
+    grid-column: 1 !important;
+    display: block !important;
+    position: relative !important;
+    width: min(100%, 760px) !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--sf-ink, #2d3540) !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+    z-index: 2 !important;
+}
+body.sf-reading #chat > .mes.sf-preload {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+    user-select: none !important;
+}
+
+body.sf-reading :is(#chat, .sf-chat-clone) .mes:is(.sf-active, .sf-preload)::before,
+body.sf-reading :is(#chat, .sf-chat-clone) .mes:is(.sf-active, .sf-preload)::after,
+body.sf-reading :is(#chat, .sf-chat-clone) .mes:is(.sf-active, .sf-preload) .mes_block::before,
+body.sf-reading :is(#chat, .sf-chat-clone) .mes:is(.sf-active, .sf-preload) .mes_block::after {
+    display: none !important;
+}
+
+body.sf-reading :is(#chat, .sf-chat-clone) .mes:is(.sf-active, .sf-preload) > :not(.mes_block),
+body.sf-reading :is(#chat, .sf-chat-clone) .mes:is(.sf-active, .sf-preload) .mes_block > :not(.mes_text) {
+    display: none !important;
+}
+
+body.sf-reading :is(.mes_reasoning_details, .mes_reasoning_header, .mes_reasoning_content) {
+    display: none !important;
+}
+
+body.sf-reading :is(#chat, .sf-chat-clone) .mes:is(.sf-active, .sf-preload) .mes_block {
+    display: block !important;
+    width: var(--sf-vp-w, 100%) !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+body.sf-reading :is(#chat, .sf-chat-clone) .mes:is(.sf-active, .sf-preload) .mes_block > .mes_text {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    column-count: auto !important;
+    column-width: var(--sf-col-w, 320px) !important;
+    column-gap: 40px !important;
+    column-fill: auto !important;
+    overflow: visible !important;
+    font-size: var(--sf-font-size, 17px) !important;
+    line-height: var(--sf-line-height, 1.9) !important;
+    letter-spacing: 0.025em !important;
+    color: var(--sf-ink, #2d3540) !important;
+    text-shadow: none !important;
+    -webkit-font-smoothing: antialiased !important;
+    overflow-wrap: anywhere !important;
+}
+
+body.sf-reading :is(#chat, .sf-chat-clone) .mes:is(.sf-active, .sf-preload) .mes_text > p {
+    margin: 0 0 var(--sf-para-gap, 0.95em) 0 !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+    box-sizing: border-box !important;
+}
+body.sf-reading :is(#chat, .sf-chat-clone) .mes_text img {
+    max-width: 100% !important;
+    max-height: 55dvh !important;
+    object-fit: contain !important;
+}
+body.sf-reading :is(#chat, .sf-chat-clone) .mes_text :is(iframe, .sf-media-snap) {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+body.sf-reading :is(#chat, .sf-chat-clone) .mes_text pre {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+}
+body.sf-reading :is(#chat, .sf-chat-clone) .mes_text .sf-flow-wrap {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    break-inside: auto !important;
+}
+
+/* ---- 翻页动画遮罩层 ---- */
+.sf-turn-layer {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 80 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+}
+.sf-turn-layer.is-under {
+    z-index: 2 !important;
+}
+.sf-curl-mask {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    will-change: transform;
+}
+.sf-paper-leaf {
+    position: absolute;
+    inset: 0;
+    background: var(--sf-paper, #d4dae0) var(--sf-bg-img, none) center / cover no-repeat;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform;
+}
+.sf-paper-leaf.sf-cover-leaf {
+    box-shadow: 6px 0 24px rgba(0, 0, 0, 0.16);
+}
+.sf-curl-fold {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+.sf-curl-back-shadow {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 32px;
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.05) 48%, transparent);
+    will-change: transform, opacity;
+}
+.sf-curl-flap {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 100px;
+    transform-origin: right center;
+    background-color: var(--sf-paper, #d4dae0);
+    background-image: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.08) 0%,
+        rgba(255, 255, 255, 0.22) 26%,
+        rgba(255, 255, 255, 0.42) 58%,
+        rgba(0, 0, 0, 0.04) 86%,
+        rgba(0, 0, 0, 0.18) 100%
+    );
+    will-change: transform;
+}
+.sf-curl-shadow {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 48px;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.20), rgba(0, 0, 0, 0.06) 46%, transparent);
+    will-change: opacity;
+}
+
+/* ---- 顶栏与原生下拉面板（保留酒馆及美化自带定位、间距与圆角） ---- */
+html.sf-lock body.sf-reading:not(.sf-top-open) :is(#top-bar, #top-settings-holder) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: none !important;
+    animation: none !important;
+}
+
+html.sf-lock body.sf-reading.sf-top-open #top-bar {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+    animation: none !important;
+    --SmartThemeBlurTintColor: var(--sf-ui-bg, #d4dae0);
+    --SmartThemeBorderColor: var(--sf-border, rgba(74, 93, 112, 0.24));
+    background-color: var(--sf-ui-bg, #d4dae0) !important;
+    background-image: none !important;
+    border-bottom-color: var(--sf-border, rgba(74, 93, 112, 0.24)) !important;
+    z-index: 3000 !important;
+}
+html.sf-lock body.sf-reading.sf-top-open #top-settings-holder {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transition: none !important;
+    animation: none !important;
+    --SmartThemeBlurTintColor: var(--sf-ui-bg, #d4dae0);
+    --SmartThemeBorderColor: var(--sf-border, rgba(74, 93, 112, 0.24));
+    z-index: 3001 !important;
+}
+html.sf-lock body.sf-reading.sf-top-open #top-settings-holder > .drawer > .drawer-toggle {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+}
+html.sf-lock body.sf-reading.sf-top-open :is(#top-settings-holder .drawer-toggle .drawer-icon, #top-settings-holder .drawer-toggle > i, #top-bar .drawer-icon) {
+    color: var(--sf-accent, #4a5d70) !important;
+}
+
+html.sf-lock body.sf-reading :is(#options, #extensionsMenu, .options-content) {
+    max-height: calc(100dvh - 80px) !important;
+    overflow-y: auto !important;
+    z-index: 10050 !important;
+}
+html.sf-lock body.sf-reading :is(#qr--popout, .ctx-menu, .popup, .popup-backdrop, dialog.popup, #dialogue_popup, #shadow_popup) {
+    z-index: 10050 !important;
+}
+
+/* ---- 底栏、QR 与输入框（不强制撑开 #qr--bar，不限菜单展开高度） ---- */
+html.sf-lock body.sf-reading:not(.sf-bot-open) :is(#sheld #form_sheld, #form_sheld) {
+    display: none !important;
+    pointer-events: none !important;
+}
+html.sf-lock body.sf-reading #typing_indicator {
+    display: none !important;
+}
+html.sf-lock body.sf-reading.sf-bot-open :is(#sheld #form_sheld, #form_sheld) {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 760px !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: var(--sf-ui-bg, #d4dae0) !important;
+    border: none !important;
+    border-top: 1px solid var(--sf-border, rgba(74, 93, 112, 0.24)) !important;
+    box-shadow: none !important;
+    z-index: 95 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+    overflow: visible !important;
+}
+html.sf-lock body.sf-reading.sf-bot-open #qr--bar .qr--button {
+    color: var(--sf-accent, #4a5d70) !important;
+    background-color: var(--sf-accent-soft, rgba(74, 93, 112, 0.13)) !important;
+    border-color: var(--sf-border, rgba(74, 93, 112, 0.24)) !important;
+    text-shadow: none !important;
+}
+html.sf-lock body.sf-reading.sf-bot-open :is(#sheld #send_form, #send_form) {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 6px 10px calc(7px + var(--sf-sab, 0px)) !important;
+    background: var(--sf-ui-bg, #d4dae0) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+}
+html.sf-lock body.sf-reading.sf-bot-open :is(#sheld #send_form, #send_form):has(#nonQRFormItems) {
+    flex-direction: column !important;
+}
+html.sf-lock body.sf-reading.sf-bot-open #send_form::after {
+    display: none !important;
+}
+html.sf-lock body.sf-reading.sf-bot-open.sf-kb-open :is(#sheld #send_form, #send_form) {
+    padding-bottom: 7px !important;
+}
+html.sf-lock body.sf-reading.sf-bot-open :is(#sheld #send_textarea, #send_textarea) {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--sf-ui-fg, #2d3540) !important;
+    min-height: 34px !important;
+    resize: none !important;
+}
+html.sf-lock body.sf-reading.sf-bot-open #send_form :is(.fa-solid, i, #send_but, #mes_stop, #options_button, #extensionsMenuButton) {
+    color: var(--sf-accent, #4a5d70) !important;
+    background: transparent !important;
+}
+
+/* ---- 底部章节进度坞 ---- */
+#sf-dock {
+    display: none !important;
+}
+body.sf-reading.sf-bot-open:not(.sf-kb-open) #sf-dock {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    position: fixed !important;
+    top: auto !important;
+    bottom: 52px;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 760px !important;
+    margin: 0 auto !important;
+    padding: 10px 16px 9px !important;
+    box-sizing: border-box !important;
+    background: var(--sf-ui-bg, #d4dae0) !important;
+    color: var(--sf-ui-fg, #2d3540) !important;
+    border-top: 1px solid var(--sf-border, rgba(74, 93, 112, 0.24)) !important;
+    border-radius: 14px 14px 0 0 !important;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08) !important;
+    z-index: 88 !important;
+    pointer-events: auto !important;
+}
+#sf-dock .sf-dock-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+}
+#sf-dock-chap {
+    color: var(--sf-ui-fg, #2d3540);
+    opacity: 0.88;
+}
+#sf-dock .sf-dock-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--sf-border-strong, rgba(74, 93, 112, 0.36));
+    background: var(--sf-accent-soft, rgba(74, 93, 112, 0.12));
+    color: var(--sf-accent, #4a5d70);
+    border-radius: 8px;
+    padding: 4px 11px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+}
+#sf-dock .sf-dock-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: none !important;
+    stroke: currentColor !important;
+    flex-shrink: 0;
+}
+
+/* ---- 滑块与滚动条统一动态主题色 ---- */
+:is(#sf-dock, dialog.sf-sheet) input[type="range"] {
+    width: 100%;
+    height: 22px;
+    margin: 0;
+    background: transparent;
+    accent-color: var(--sf-accent, #4a5d70);
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+:is(#sf-dock, dialog.sf-sheet) input[type="range"]::-webkit-slider-runnable-track {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--sf-border, rgba(74, 93, 112, 0.24));
+}
+:is(#sf-dock, dialog.sf-sheet) input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -5.5px;
+    border-radius: 50%;
+    background: var(--sf-accent, #4a5d70);
+    border: 2px solid var(--sf-ui-bg, #d4dae0);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+:is(#sf-dock, dialog.sf-sheet) input[type="range"]::-moz-range-track {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--sf-border, rgba(74, 93, 112, 0.24));
+}
+:is(#sf-dock, dialog.sf-sheet) input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--sf-accent, #4a5d70);
+    border: 2px solid var(--sf-ui-bg, #d4dae0);
+}
+
+/* ---- 悬浮球 ---- */
+#sf-fab {
+    position: fixed !important;
+    z-index: 2147483640 !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 13px !important;
+    border: 1px solid var(--sf-border-strong, rgba(74, 93, 112, 0.36)) !important;
+    background: color-mix(in srgb, var(--sf-ui-bg, #d4dae0) 90%, transparent) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    color: var(--sf-accent, #4a5d70) !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    opacity: 0.92 !important;
+    pointer-events: auto !important;
+    touch-action: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    transition: opacity 0.18s ease, transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+}
+#sf-fab:hover,
+#sf-fab:active {
+    opacity: 1 !important;
+    transform: scale(1.05) !important;
+}
+#sf-fab[hidden] {
+    display: none !important;
+}
+#sf-fab svg {
+    width: 21px !important;
+    height: 21px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    pointer-events: none !important;
+}
+
+/* ---- 底部抽屉式弹窗 ---- */
+dialog.sf-sheet {
+    box-sizing: border-box !important;
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    width: min(500px, 100vw) !important;
+    max-width: 100vw !important;
+    max-height: 82dvh !important;
+    margin: 0 auto !important;
+    padding: 10px 18px calc(20px + var(--sf-sab, 0px)) !important;
+    border: 1px solid var(--sf-border, rgba(74, 93, 112, 0.24)) !important;
+    border-bottom: 0 !important;
+    border-radius: 20px 20px 0 0 !important;
+    background: color-mix(in srgb, var(--sf-ui-bg, #d4dae0) 96%, transparent) !important;
+    color: var(--sf-ui-fg, #2d3540) !important;
+    box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.22) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+    text-shadow: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: var(--sf-accent, #4a5d70) transparent !important;
+    z-index: 10060 !important;
+}
+dialog.sf-sheet::backdrop {
+    background: rgba(8, 12, 18, 0.36) !important;
+}
+dialog.sf-sheet *,
+dialog.sf-sheet *::before,
+dialog.sf-sheet *::after {
+    box-sizing: border-box;
+}
+:is(dialog.sf-sheet, .sf-reasoning-box, .sf-dir-list)::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+:is(dialog.sf-sheet, .sf-reasoning-box, .sf-dir-list)::-webkit-scrollbar-track {
+    background: transparent;
+}
+:is(dialog.sf-sheet, .sf-reasoning-box, .sf-dir-list)::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--sf-accent, #4a5d70) 55%, transparent);
+    border-radius: 999px;
+}
+.sf-reasoning-box,
+.sf-dir-list {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--sf-accent, #4a5d70) 55%, transparent) transparent;
+}
+
+.sf-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--sf-border-strong, rgba(74, 93, 112, 0.36));
+    margin: 0 auto 14px;
+}
+.sf-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.sf-sheet-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sf-ui-fg, #2d3540);
+    letter-spacing: 0.02em;
+}
+.sf-sheet-head h2 small {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--sf-ui-muted);
+    margin-left: 6px;
+}
+.sf-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.sf-mode-pill {
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 6px 14px;
+    background: var(--sf-accent, #4a5d70);
+    color: var(--sf-accent-fg, #ffffff);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.sf-mode-pill.is-exit {
+    background: var(--sf-accent-soft, rgba(74, 93, 112, 0.14));
+    border-color: var(--sf-border-strong, rgba(74, 93, 112, 0.36));
+    color: var(--sf-accent, #4a5d70);
+}
+.sf-x-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--sf-border, rgba(74, 93, 112, 0.24));
+    background: var(--sf-ui-card);
+    color: var(--sf-accent, #4a5d70);
+    padding: 0;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+.sf-x-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: none !important;
+    stroke: currentColor !important;
+}
+
+.sf-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--sf-ui-card);
+    border: 1px solid var(--sf-border, rgba(74, 93, 112, 0.24));
+    margin-bottom: 16px;
+}
+.sf-tab {
+    border: 0;
+    border-radius: 8px;
+    padding: 7px 4px;
+    background: transparent;
+    color: var(--sf-ui-muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.sf-tab.active {
+    background: var(--sf-accent, #4a5d70);
+    color: var(--sf-accent-fg, #ffffff);
+    font-weight: 600;
+}
+.sf-pane {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+}
+.sf-pane.active {
+    display: flex;
+}
+.sf-sec-title {
+    font-size: 12px;
+    color: var(--sf-ui-muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+}
+
+.sf-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+.sf-theme-card {
+    border: 1.5px solid var(--sf-border, rgba(74, 93, 112, 0.24));
+    border-radius: 12px;
+    padding: 10px;
+    cursor: pointer;
+    text-align: left;
+    background: var(--card-bg);
+    color: var(--card-fg);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.sf-theme-card[aria-pressed="true"] {
+    border-color: var(--sf-accent, #4a5d70);
+    box-shadow: 0 0 0 2px var(--sf-accent-soft, rgba(74, 93, 112, 0.22));
+}
+.sf-theme-card strong {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.sf-theme-card span {
+    font-size: 11.5px;
+    opacity: 0.82;
+}
+
+.sf-color-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.sf-color-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 11px;
+    background: var(--sf-ui-card);
+    border: 1px solid var(--sf-border, rgba(74, 93, 112, 0.24));
+    color: var(--sf-ui-fg);
+    cursor: pointer;
+    font-size: 12.5px;
+}
+.sf-color-chip input[type="color"] {
+    width: 28px;
+    height: 22px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+.sf-color-chip input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+.sf-color-chip input[type="color"]::-webkit-color-swatch {
+    border: 1px solid var(--sf-border-strong);
+    border-radius: 6px;
+}
+
+.sf-card-box {
+    padding: 12px 14px;
+    border-radius: 13px;
+    background: var(--sf-ui-card);
+    border: 1px solid var(--sf-border, rgba(74, 93, 112, 0.24));
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+.sf-ctrl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.sf-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--sf-accent-soft);
+    border: 1px solid var(--sf-border);
+    border-radius: 9px;
+    padding: 3px;
+}
+.sf-stepper button {
+    width: 28px;
+    height: 26px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sf-accent, #4a5d70);
+    padding: 0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+.sf-stepper button svg {
+    width: 14px;
+    height: 14px;
+    fill: none !important;
+    stroke: currentColor !important;
+}
+.sf-stepper button:active {
+    background: var(--sf-accent-soft);
+}
+.sf-stepper output {
+    min-width: 46px;
+    text-align: center;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--sf-ui-fg);
+}
+
+.sf-slider-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.sf-slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--sf-ui-fg);
+}
+.sf-slider-head output {
+    color: var(--sf-accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.sf-flip-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+}
+.sf-flip-btn {
+    border: 1px solid var(--sf-border, rgba(74, 93, 112, 0.24));
+    border-radius: 9px;
+    padding: 8px 2px;
+    background: var(--sf-ui-card);
+    color: var(--sf-ui-fg);
+    font-size: 12.5px;
+    cursor: pointer;
+}
+.sf-flip-btn[aria-pressed="true"] {
+    background: var(--sf-accent, #4a5d70);
+    border-color: var(--sf-accent, #4a5d70);
+    color: var(--sf-accent-fg, #ffffff);
+    font-weight: 600;
+}
+
+.sf-bg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+.sf-bg-tile {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--sf-border);
+    background: var(--sf-ui-card) center / cover no-repeat;
+    cursor: pointer;
+    padding: 0;
+}
+.sf-bg-tile[aria-pressed="true"] {
+    border-color: var(--sf-accent, #4a5d70);
+    box-shadow: 0 0 0 2px var(--sf-accent-soft);
+}
+.sf-bg-tile .sf-bg-del {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(15, 20, 28, 0.68);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+}
+.sf-bg-tile .sf-bg-del svg {
+    width: 12px;
+    height: 12px;
+    fill: none !important;
+    stroke: currentColor !important;
+}
+.sf-bg-add {
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    border: 1.5px dashed var(--sf-border-strong);
+    background: var(--sf-ui-card);
+    color: var(--sf-accent, #4a5d70);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 12px;
+    cursor: pointer;
+}
+.sf-bg-add svg {
+    width: 20px;
+    height: 20px;
+    fill: none !important;
+    stroke: currentColor !important;
+}
+.sf-bg-add:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* 勾选框样式交由 ST 原生界面或美化控制 */
+.sf-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--sf-ui-card);
+    border: 1px solid var(--sf-border, rgba(74, 93, 112, 0.24));
+    color: var(--sf-ui-fg);
+    cursor: pointer;
+}
+.sf-ghost-btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--sf-border-strong);
+    border-radius: 10px;
+    background: var(--sf-accent-soft);
+    color: var(--sf-accent, #4a5d70);
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.sf-ghost-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.sf-note {
+    font-size: 12px;
+    color: var(--sf-ui-muted);
+    margin: 0;
+    line-height: 1.55;
+}
+
+.sf-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+}
+.sf-meta-card {
+    padding: 9px 10px;
+    border-radius: 11px;
+    background: var(--sf-ui-card);
+    border: 1px solid var(--sf-border, rgba(74, 93, 112, 0.24));
+}
+.sf-meta-card dt {
+    font-size: 11px;
+    color: var(--sf-ui-muted);
+}
+.sf-meta-card dd {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--sf-ui-fg);
+    font-variant-numeric: tabular-nums;
+}
+.sf-reasoning-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sf-ui-fg);
+}
+.sf-reasoning-head small {
+    font-weight: 400;
+    color: var(--sf-accent);
+}
+.sf-reasoning-box {
+    max-height: 36dvh;
+    min-height: 86px;
+    overflow-y: auto;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--sf-ui-card);
+    border: 1px solid var(--sf-border, rgba(74, 93, 112, 0.24));
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--sf-ui-fg);
+}
+.sf-info-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+}
+.sf-info-btns button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--sf-border, rgba(74, 93, 112, 0.24));
+    border-radius: 10px;
+    padding: 9px 10px;
+    background: var(--sf-accent-soft);
+    color: var(--sf-accent, #4a5d70);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.sf-info-btns button svg {
+    width: 15px;
+    height: 15px;
+    fill: none !important;
+    stroke: currentColor !important;
+    flex-shrink: 0;
+}
+.sf-info-btns button:disabled {
+    opacity: 0.38;
+    cursor: default;
+}
+
+.sf-dir-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 54dvh;
+    overflow-y: auto;
+    margin-top: 10px;
+    padding-right: 2px;
+}
+.sf-dir-item {
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--sf-border, rgba(74, 93, 112, 0.24));
+    background: var(--sf-ui-card);
+    color: var(--sf-ui-fg);
+    cursor: pointer;
+}
+.sf-dir-item[aria-current="page"] {
+    border-color: var(--sf-accent, #4a5d70);
+    background: var(--sf-accent-soft);
+}
+.sf-dir-item strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--sf-ui-fg);
+}
+.sf-dir-item[aria-current="page"] strong {
+    color: var(--sf-accent, #4a5d70);
+}
+.sf-dir-item span {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--sf-ui-muted);
+    overflow-wrap: anywhere;
+}
+
+#sf-toast {
+    position: fixed !important;
+    left: 50% !important;
+    top: calc(var(--sf-sat, 0px) + max(48px, var(--sf-top-space, 16px) + 32px)) !important;
+    bottom: auto !important;
+    transform: translate(-50%, -8px);
+    z-index: 2147483647;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--sf-ui-bg, #d4dae0) 94%, transparent);
+    color: var(--sf-accent, #4a5d70);
+    font-size: 12.5px;
+    font-weight: 500;
+    border: 1px solid var(--sf-border-strong, rgba(74, 93, 112, 0.36));
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+#sf-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
